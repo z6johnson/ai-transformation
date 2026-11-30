@@ -9,11 +9,11 @@
     "name": "Andy Fee",
     "role": "Athletics Director"
   },
-  "stage": "design",
-  "sides": {
-    "external": "Fans and donors",
-    "internal": "Athletics staff"
-  },
+  "stage": "implementation",
   "owner": "z6johnson@ucsd.edu",
+  "sides": {
+    "external": "People served",
+    "internal": "Staff"
+  },
   "createdAt": "2026-06-29T00:00:00Z"
 }

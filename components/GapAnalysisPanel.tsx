@@ -7,7 +7,7 @@ import type { z } from "zod";
 import type { GapFinding } from "@/lib/library-schemas";
 import { FrictionRegister, type FrictionEntry } from "@/lib/schemas";
 
-const ACTOR = "you"; // The save route stamps the real actor server-side from PRACTICE_ACTOR.
+const ACTOR = "you"; // The save route stamps the authenticated actor server-side.
 
 type FrictionData = z.infer<typeof FrictionRegister>["data"];
 

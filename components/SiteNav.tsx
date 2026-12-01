@@ -8,7 +8,7 @@ function isSection(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function SiteNav() {
+export default function SiteNav({ showLogout }: { showLogout: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -62,6 +62,15 @@ export default function SiteNav() {
                 </li>
               );
             })}
+            {showLogout ? (
+              <li className="nav-signout">
+                <form action="/api/auth/logout" method="post">
+                  <button type="submit" className="btn btn-link navbar-btn">
+                    Sign out
+                  </button>
+                </form>
+              </li>
+            ) : null}
           </ul>
         </div>
       </div>

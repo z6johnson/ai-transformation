@@ -13,6 +13,7 @@ import { redactPII } from "@/lib/pii";
 import { MODEL_TO_MAP } from "@/lib/prompts";
 import { metaFromResult, failureNote } from "@/lib/ai-meta";
 import { appendAiDecision } from "@/lib/ai-log";
+import { getActor } from "@/lib/identity";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
     const meta = metaFromResult({ result, promptId: prompt.id, model, inputSummary, outputSummary: "no output" });
     await appendAiDecision({
       ts: new Date().toISOString(),
-      actor: process.env.PRACTICE_ACTOR || "unknown",
+      actor: await getActor(),
       feature: "model-to-map",
       promptId: meta.promptId,
       model: meta.model,
@@ -113,7 +114,7 @@ export async function POST(req: NextRequest) {
 
   await appendAiDecision({
     ts: new Date().toISOString(),
-    actor: process.env.PRACTICE_ACTOR || "unknown",
+    actor: await getActor(),
     feature: "model-to-map",
     promptId: meta.promptId,
     model: meta.model,

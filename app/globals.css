@@ -132,6 +132,21 @@ main {
 .footer a:focus-visible {
   outline-color: var(--color-brand-gold);
 }
+.navbar-default .navbar-nav > li > .navbar-btn {
+  margin: 8px 0 0 12px;
+}
+.navbar-default .navbar-nav > li > .navbar-btn.btn-link {
+  color: #fff;
+  text-decoration: underline;
+}
+.navbar-default .navbar-nav > li > .navbar-btn.btn-link:hover,
+.navbar-default .navbar-nav > li > .navbar-btn.btn-link:focus {
+  background: transparent;
+  color: #fff;
+}
+.nav-signout form {
+  margin: 0;
+}
 .navbar-default .navbar-toggle {
   border-color: rgba(255, 255, 255, 0.5);
 }

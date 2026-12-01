@@ -5,7 +5,7 @@ import { callAi, saveSynthesis } from "@/lib/client";
 import type { AiMeta } from "@/lib/ai-meta";
 import type { SynthesisSection } from "@/lib/library-schemas";
 
-const ACTOR = "you"; // The save route stamps the real actor server-side from PRACTICE_ACTOR.
+const ACTOR = "you"; // The save route stamps the authenticated actor server-side.
 
 type SynthesisResponse = {
   degraded: boolean;

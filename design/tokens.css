@@ -3,14 +3,19 @@
  * Required by seed-style-guide.md ("Required Project Artifacts").
  * No raw hex or px values belong in components; reference these names.
  *
- * Posture: International Typographic Style. Achromatic foundation,
- * typography carries hierarchy, color is semantic only. Every grayscale
- * pairing used for text/UI is verified against WCAG 2.1 AA (4.5:1 text,
- * 3:1 large text / UI) — see design/accessibility-statement.md.
+ * Posture: UC San Diego Decorator 5 chrome with the practice's dense working
+ * surfaces. Blue and gold come from the current Decorator 5 CSS; text/UI
+ * pairings remain verified against WCAG 2.1 AA (4.5:1 text, 3:1 large text/UI).
  */
 
 :root {
-  /* ---- Grayscale ramp (achromatic foundation, 11 steps) ---- */
+  /* ---- UC San Diego brand core (Decorator 5 verified) ---- */
+  --color-brand-blue: #00629b;
+  --color-brand-blue-dark: #004268;
+  --color-brand-sky: #2b92b9;
+  --color-brand-gold: #ffcd00;
+
+  /* ---- Neutral ramp ---- */
   --gray-0: #ffffff;
   --gray-50: #f7f7f7;
   --gray-100: #ededed;
@@ -23,36 +28,37 @@
   --gray-800: #262626;
   --gray-900: #111111; /* primary ink */
 
-  /* ---- Semantic surfaces & ink (alias the ramp) ---- */
+  /* ---- Semantic surfaces & ink ---- */
   --color-bg: var(--gray-0);
-  --color-bg-subtle: var(--gray-50);
-  --color-bg-sunken: var(--gray-100);
+  --color-bg-subtle: #f2f6f8;
+  --color-bg-sunken: #e6eef3;
   --color-ink: var(--gray-900);
-  --color-ink-muted: var(--gray-600);
-  --color-ink-faint: var(--gray-500);
-  --color-border-hairline: var(--gray-200);
-  --color-border-strong: var(--gray-400);
+  --color-ink-muted: #52626c;
+  --color-ink-faint: #66757e;
+  --color-border-hairline: #d6e0e6;
+  --color-border-strong: #9fb1bc;
   --color-ink-inverse: var(--gray-0);
-  --color-surface-inverse: var(--gray-900);
+  --color-surface-inverse: var(--color-brand-blue-dark);
 
   /* ---- Status accents (the ONLY color; muted; never the sole signal) ---- */
   --status-attention: #8a5a00; /* amber-brown, ~4.8:1 on white */
-  --status-attention-bg: #fbf3e2;
+  --status-attention-bg: #fdf6e3;
   --status-positive: #1f6b3b; /* green, ~5.1:1 on white */
   --status-negative: #9a1f1f; /* red, ~6.2:1 on white */
   --status-ai: #3a3a7a; /* indigo, AI-provenance marker, ~8:1 on white */
   --status-ai-bg: #eeeef6;
 
   /* ---- Focus ---- */
-  --focus-ring: var(--gray-900);
+  --focus-ring: var(--color-brand-blue);
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
   /* ---- Type scale (max five active sizes; rem so user prefs win) ---- */
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", system-ui, sans-serif;
+  --font-sans: "Roboto", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", system-ui, sans-serif;
+  --font-display: "Teko", "Roboto Condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Liberation Mono", Menlo, monospace;
 
-  --font-size-display: 1.75rem;  /* primary signal / page title */
+  --font-size-display: 2.25rem;  /* Teko page title */
   --font-size-heading: 1.125rem; /* section heads */
   --font-size-subhead: 0.9375rem;
   --font-size-body: 0.875rem;    /* reading register (dense-tool: 14px) */
@@ -61,7 +67,7 @@
   --line-height-tight: 1.2;
   --line-height-body: 1.5;
   --tracking-system: 0.08em;
-  --tracking-display: -0.01em;
+  --tracking-display: 0;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -78,8 +84,8 @@
   --space-8: 4rem;    /* 64 */
 
   /* ---- Layout ---- */
-  --layout-max-width: 1120px;
-  --layout-page-padding: var(--space-5);
+  --layout-max-width: 1200px;
+  --layout-page-padding: 0;
   --header-height: 3rem;
   --footer-height: 2.25rem;
   --border-hairline: 1px;
@@ -95,14 +101,6 @@
   --card-pad: var(--space-3);         /* tighter than --space-4 cards */
   --card-grid-gap: var(--space-3);    /* tighter gutters between entry cards */
   --field-rule: var(--color-border-hairline); /* ledger separator between fields */
-
-  /* ---- Dot-matrix field-notebook texture (achromatic; never behind text) ---- */
-  /* --gray-200 on white is ~1.1:1 — purely textural, cannot reduce contrast. The
-     pattern sits on the page gutters only; cards stay solid white over it. */
-  --dot-color: var(--gray-200);
-  --dot-size: 1px;
-  --dot-gap: var(--space-5); /* 24px lattice */
-  --dot-bg: radial-gradient(circle at 1px 1px, var(--dot-color) var(--dot-size), transparent 0);
 
   /* ---- Motion (confirms, does not perform) ---- */
   --motion-fast: 120ms;

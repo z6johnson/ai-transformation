@@ -11,6 +11,7 @@
  *   optimistic concurrency (409 on stale write), matching /api/artifacts/save.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { getActor } from "@/lib/identity";
 import { putFile, getJson, ConcurrencyError } from "@/lib/github";
 import { engagementFile } from "@/lib/paths";
 import { Engagement, DEFAULT_SIDE_NAMES } from "@/lib/schemas";
@@ -60,7 +61,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "A name is required" }, { status: 400 });
   }
 
-  const actor = process.env.PRACTICE_ACTOR || "unknown";
+  const actor = await getActor();
   const isCreate = !body.id;
 
   // Preserve owner/createdAt on update; stamp them on create.

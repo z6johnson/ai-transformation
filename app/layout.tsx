@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const passwordMode = (process.env.AUTH_MODE || "password") !== "proxy";
   const year = new Date().getFullYear();
 
   return (
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </section>
         </header>
-        <SiteNav />
+        <SiteNav showLogout={passwordMode} />
         <main className="layout-main" id="main-content" role="main">
           <div className="container app-content">{children}</div>
         </main>

@@ -9,6 +9,7 @@
  * Explicit step (not auto-run on save): the editor prompts a rebuild when documents change.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { getActor } from "@/lib/identity";
 import { loadManifest, loadTextsFor, saveIndex } from "@/lib/library-store";
 import { chunkText } from "@/lib/embeddings";
 import { callEmbeddings, isEmbeddingsConfigured, embeddingModel } from "@/lib/tritonai";
@@ -92,9 +93,10 @@ export async function POST(req: NextRequest) {
   const currentToken = manifest.data.analyses.index.updatedAt || null;
   await saveIndex(engagementId, index, currentToken);
 
+  const actor = await getActor();
   await appendAiDecision({
     ts: new Date().toISOString(),
-    actor: process.env.PRACTICE_ACTOR || "unknown",
+    actor,
     feature: "library-index",
     promptId: "",
     model: usedModel,

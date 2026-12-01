@@ -8,6 +8,7 @@
  * without the human having confirmed it in the UI.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { getActor } from "@/lib/identity";
 import { putFile, ConcurrencyError } from "@/lib/github";
 import { artifactFile } from "@/lib/paths";
 import { ARTIFACT_SCHEMAS, ARTIFACT_IDS, type ArtifactId } from "@/lib/schemas";
@@ -36,7 +37,7 @@ export async function POST(req: NextRequest) {
   }
 
   const schema = ARTIFACT_SCHEMAS[artifactId as ArtifactId];
-  const actor = process.env.PRACTICE_ACTOR || "unknown";
+  const actor = await getActor();
   const envelope = {
     ...(payload as object),
     artifactId,

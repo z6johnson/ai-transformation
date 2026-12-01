@@ -5,6 +5,7 @@
  * `updatedAt` token) commits to GitHub.
  */
 import { NextRequest, NextResponse } from "next/server";
+import { getActor } from "@/lib/identity";
 import { ConcurrencyError } from "@/lib/github";
 import { GapAnalysis } from "@/lib/library-schemas";
 import { saveGapAnalysis } from "@/lib/library-store";
@@ -23,12 +24,13 @@ export async function POST(req: NextRequest) {
   const { engagementId, payload, baseSha } = body;
   if (!engagementId) return NextResponse.json({ error: "engagementId is required" }, { status: 400 });
 
+  const actor = await getActor();
   const envelope = {
     ...(payload as object),
     engagementId,
     aiAssisted: true,
     updatedAt: new Date().toISOString(),
-    updatedBy: process.env.PRACTICE_ACTOR || "unknown",
+    updatedBy: actor,
   };
 
   const parsed = GapAnalysis.safeParse(envelope);

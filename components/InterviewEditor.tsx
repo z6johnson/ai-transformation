@@ -18,7 +18,7 @@ type Suggestion = { id: string; tag: string; sourceWords: string; span?: { start
 type GuideData = { interviews: Interview[] };
 type TagDraft = Pick<InterviewTag, "tag" | "sourceWords">;
 
-const ACTOR = "you"; // The save route stamps the real actor server-side from PRACTICE_ACTOR.
+const ACTOR = "you"; // The save route stamps the authenticated actor server-side.
 const AUTO_APPLY_MIN = 0.5; // At/above this confidence, AI applies the tag; below, it flags for review.
 
 function newInterview(n: number, side: Side = "external"): Interview {

@@ -16,6 +16,7 @@
  * manifest commit still guards against races. Server-only.
  */
 import { getJson, putFile, deleteFile, ConcurrencyError } from "./github";
+import { getActor } from "./identity";
 import type { z } from "zod";
 import { libraryManifestFile, libraryDocsFile, libraryIndexFile, gapAnalysisFile, librarySynthesisFile } from "./paths";
 import {
@@ -246,7 +247,7 @@ async function saveAnalysis(args: {
   await putJson(args.storePath, args.payload);
 
   const updatedAt = new Date().toISOString();
-  const updatedBy = process.env.PRACTICE_ACTOR || "unknown";
+  const updatedBy = await getActor();
   const next = LibraryManifest.parse({
     ...manifest,
     data: {

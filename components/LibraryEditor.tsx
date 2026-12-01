@@ -6,7 +6,7 @@ import type { DocKind, ManifestDocument, ProtectionLevel } from "@/lib/library-s
 import { DOC_KINDS, PROTECTION_LEVELS } from "@/lib/library-schemas";
 import { ACCEPTED_DOC_ACCEPT, isAcceptedDoc, MAX_DOC_BYTES, normalizeText } from "@/lib/library-format";
 
-const ACTOR = "you"; // The save route stamps the real actor server-side from PRACTICE_ACTOR.
+const ACTOR = "you"; // The save route stamps the authenticated actor server-side.
 const SOFT_DOC_LIMIT = 100;
 const PARALLEL_PARSES = 5;
 

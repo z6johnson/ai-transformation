@@ -9,6 +9,7 @@
  *    added (discarded previews, duplicates, unsupported after all).
  */
 import { NextRequest, NextResponse } from "next/server";
+import { getActor } from "@/lib/identity";
 import { putFile, ConcurrencyError } from "@/lib/github";
 import { libraryManifestFile } from "@/lib/paths";
 import { LibraryManifest, LibrarySaveDocument } from "@/lib/library-schemas";
@@ -84,12 +85,13 @@ export async function POST(req: NextRequest) {
 
     await Promise.all([...writes, deleteObjects(orphans)]);
 
+    const actor = await getActor();
     const next = LibraryManifest.parse({
       engagementId,
       status: payload?.status || "in-review",
       aiAssisted: false,
       updatedAt: new Date().toISOString(),
-      updatedBy: process.env.PRACTICE_ACTOR || "unknown",
+      updatedBy: actor,
       data: { documents: nextDocs, analyses: manifest.data.analyses },
     });
 

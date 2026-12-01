@@ -13,6 +13,7 @@ import { callModel, parseJsonLoose, isAiConfigured, modelForFeature } from "@/li
 import { redactPII } from "@/lib/pii";
 import { LIBRARY_SYNTHESIS, baselineBlock } from "@/lib/prompts";
 import { metaFromResult, failureNote } from "@/lib/ai-meta";
+import { getActor } from "@/lib/identity";
 import { loadIndex } from "@/lib/library-store";
 import { appendAiDecision } from "@/lib/ai-log";
 
@@ -83,7 +84,7 @@ export async function POST(req: NextRequest) {
     const meta = metaFromResult({ result, promptId: LIBRARY_SYNTHESIS.id, model, inputSummary, outputSummary: "no output" });
     await appendAiDecision({
       ts: new Date().toISOString(),
-      actor: process.env.PRACTICE_ACTOR || "unknown",
+      actor: await getActor(),
       feature: "library-synthesis",
       promptId: LIBRARY_SYNTHESIS.id,
       model,
@@ -126,7 +127,7 @@ export async function POST(req: NextRequest) {
   });
   await appendAiDecision({
     ts: new Date().toISOString(),
-    actor: process.env.PRACTICE_ACTOR || "unknown",
+    actor: await getActor(),
     feature: "library-synthesis",
     promptId: LIBRARY_SYNTHESIS.id,
     model,

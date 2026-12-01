@@ -1,7 +1,7 @@
 /* Decorator 5 first, then tokens and app rules, so the campus chrome cannot
-   override the practice type scale, links, or focus treatment. */
-@import url("https://cdn.ucsd.edu/cms/decorator-5/styles/bootstrap.min.css");
-@import url("https://cdn.ucsd.edu/cms/decorator-5/styles/base.min.css");
+   override the practice type scale, links, or focus treatment. Keep the remote
+   imports in decorator.css, before any local rule, or browsers ignore them. */
+@import "./decorator.css";
 @import "../design/tokens.css";
 
 /* Reset */
@@ -50,6 +50,30 @@ a {
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* Keep the skip link and other screen-reader text hidden even if the campus
+   stylesheet is slow or unavailable. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sr-only-focusable:active,
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
 }
 
 /* Type registers */

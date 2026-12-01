@@ -1,0 +1,5 @@
+/* Keep this file import-only. Next inlines local CSS imports in place, so these
+   remote imports must remain the first rules in the emitted bundle. If they end
+   up after tokens.css, browsers ignore them and the campus chrome goes unstyled. */
+@import url("https://cdn.ucsd.edu/cms/decorator-5/styles/bootstrap.min.css");
+@import url("https://cdn.ucsd.edu/cms/decorator-5/styles/base.min.css");

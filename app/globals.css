@@ -197,19 +197,8 @@ main {
     margin-left: 0;
   }
 }
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.footer-links li + li {
-  border-left: 1px solid #fff;
-  margin-left: 12px;
-  padding-left: 12px;
-}
+/* Footer link spacing and the single pipe separator come from Decorator 5's
+   .footer-links rules. Adding a second border here doubles every separator. */
 
 /* Cards / sections */
 .card {
